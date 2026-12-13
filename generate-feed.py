@@ -1,31 +1,16 @@
 #!/usr/bin/env python3
 """
-Regenerates feed.xml, notes-feed.xml, and dates.json from blog.html and notes.html.
+Regenerates feed.xml and notes-feed.xml from blog.html and notes.html.
 Run this from the blog root directory before committing a new post:
     python3 generate-feed.py
 """
 
 import re
-import json
 from datetime import datetime, timezone
 
 BASE_URL = "https://sreekarscribbles.com"
 
 now = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
-
-def parse_post_date(href):
-    """Read a post file and extract its date as YYYY-MM-DD, or None."""
-    try:
-        with open(href, encoding="utf-8") as f:
-            html = f.read()
-        match = re.search(r'<p class="date">([^<]+)</p>', html)
-        if not match:
-            return None
-        raw = match.group(1).strip()
-        cleaned = re.sub(r'(\d+)(st|nd|rd|th)', r'\1', raw)
-        return datetime.strptime(cleaned, "%d %b, %Y").strftime("%Y-%m-%d")
-    except Exception:
-        return None
 
 def build_feed(entries, title, description, link):
     items = []
@@ -63,12 +48,7 @@ if not posts:
 with open("feed.xml", "w", encoding="utf-8") as f:
     f.write(build_feed(posts, "Sreekar Scribbles", "Personal blog by Sreekar", f"{BASE_URL}/"))
 
-dates = sorted(set(filter(None, (parse_post_date(href) for href, _ in posts))))
-with open("dates.json", "w", encoding="utf-8") as f:
-    json.dump(dates, f)
-
 print(f"feed.xml updated with {len(posts)} posts.")
-print(f"dates.json updated with {len(dates)} dates.")
 
 # --- Notes feed ---
 with open("notes.html", encoding="utf-8") as f:
