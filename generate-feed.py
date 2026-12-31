@@ -5,6 +5,7 @@ Run this from the blog root directory before committing a new post:
     python3 generate-feed.py
 """
 
+import html
 import re
 from datetime import datetime, timezone
 
@@ -17,7 +18,7 @@ def build_feed(entries, title, description, link):
     for href, post_title in entries:
         url = f"{BASE_URL}/{href}"
         items.append(f"""    <item>
-      <title><![CDATA[{post_title}]]></title>
+      <title><![CDATA[{html.unescape(post_title)}]]></title>
       <link>{url}</link>
       <guid>{url}</guid>
     </item>""")
