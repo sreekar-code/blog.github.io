@@ -27,6 +27,7 @@ Mac (edit) → GitHub (middleman) → Raspberry Pi (serves site)
 /
 ├── index.html              # Homepage
 ├── blog.html               # Blog listing page (source of truth for all posts)
+├── people.html             # Curated list of posts about people
 ├── pictures.html           # Photo page (not linked from the nav)
 ├── styles.css              # Global styles (current: v=47)
 ├── nav.js                  # Mobile hamburger sidebar nav (current: v=3)
@@ -229,11 +230,21 @@ Add the following inside `<head>` (inline `<style>`) and before `</body>` (audio
 
 ### Navigation
 
-- Every page carries the same nav: Home, Blog, Let's connect
+- Every page carries the same nav: Home, Blog, People, Let's connect
 - The current page shows as plain text instead of a link (e.g. `Blog` on `blog.html`)
-- Root pages link with `blog.html`; pages in `blog/` link with `../blog.html`
+- Root pages link with `blog.html` and `people.html`; pages in `blog/` link with `../blog.html` and `../people.html`
 - There are no Notes, Poems, Guestbook, Flow or Cooking pages. Do not add links to them.
 - Notes were merged into the blog: short posts live in `blog/` and are listed in `blog.html` like any other post.
+
+### People
+
+- `people.html` is a curated list of the blog posts that are about a person. It is a second view of those posts, not a separate section: every post still lives in `blog/` and is listed in `blog.html`, and `feed.xml` is built from `blog.html` only.
+- Each entry is the person's name linking to the post, with one line about them underneath:
+  ```html
+  <li><a href="blog/Post-File.html">Name</a><br>One line about them.</li>
+  ```
+- Newest post first
+- When a new post is about a person, add it to `blog.html` as usual and also to the top of the `<ul>` in `people.html`
 
 ### Pictures
 
@@ -256,7 +267,7 @@ Add the following inside `<head>` (inline `<style>`) and before `</body>` (audio
 <body>
 <main>
     <header class="blogtitle">Sreekar Scribbles</header>
-    <p><a href="../index.html">Home</a> &nbsp;&nbsp; <a href="../blog.html">Blog</a> &nbsp;&nbsp; <a href="mailto:sreekarscribbles@gmail.com">Let's connect</a></p>
+    <p><a href="../index.html">Home</a> &nbsp;&nbsp; <a href="../blog.html">Blog</a> &nbsp;&nbsp; <a href="../people.html">People</a> &nbsp;&nbsp; <a href="mailto:sreekarscribbles@gmail.com">Let's connect</a></p>
     <hr>
     <h1>Post Title</h1>
     <section>
@@ -277,7 +288,7 @@ Add the following inside `<head>` (inline `<style>`) and before `</body>` (audio
 ### Publishing a New Post
 
 1. Create the HTML file in `blog/` using the template above
-2. Add it to the top of the `<ul>` in `blog.html`
+2. Add it to the top of the `<ul>` in `blog.html` (and in `people.html` too if the post is about a person)
 3. Commit and push — GitHub Action auto-updates `feed.xml`
 4. `sudo git pull` on the Pi (manual — the site is not live until this is done)
 
@@ -302,7 +313,7 @@ Add the following inside `<head>` (inline `<style>`) and before `</body>` (audio
 ### Footer
 
 - The `<hr>` + `<footer class="site-footer">` block (Source + RSS links) appears **only on `index.html`**
-- Do not add it to Blog, Pictures, or individual post pages
+- Do not add it to Blog, People, Pictures, or individual post pages
 
 ### Links
 

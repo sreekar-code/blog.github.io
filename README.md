@@ -35,6 +35,7 @@ Personal blog at [sreekarscribbles.com](https://sreekarscribbles.com).
 |------|-------------|
 | Home | Introduction |
 | Blog | All published posts |
+| People | Posts about people, curated from the blog |
 | Pictures | Photos (not linked from the nav yet) |
 
 ## Navigation
