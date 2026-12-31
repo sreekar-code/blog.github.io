@@ -35,7 +35,6 @@ Personal blog at [sreekarscribbles.com](https://sreekarscribbles.com).
 |------|-------------|
 | Home | Introduction |
 | Blog | All published posts |
-| Notes | Quick notes from everyday life |
 | Pictures | Photos (not linked from the nav yet) |
 
 ## Navigation
@@ -47,10 +46,10 @@ On mobile, the inline nav is replaced by a hamburger button (top-right) that sli
 1. Create a new HTML file in `blog/` using the template in `AGENTS.md`
 2. Add it to the top of the list in `blog.html`
 3. Commit and push to `main`
-4. GitHub Action auto-regenerates `feed.xml` and `notes-feed.xml`
+4. GitHub Action auto-regenerates `feed.xml`
 5. `sudo git pull` on the Pi by hand — the site is not live until then
 
 ## RSS
 
-Blog feed at `/feed.xml` and notes feed at `/notes-feed.xml`, auto-generated from `blog.html` and `notes.html` on every push via GitHub Actions.
+Feed at `/feed.xml`, auto-generated from `blog.html` on every push via GitHub Actions.
 The Source and RSS footer links appear only on the home page (`index.html`).

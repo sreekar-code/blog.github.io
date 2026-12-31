@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Regenerates feed.xml and notes-feed.xml from blog.html and notes.html.
+Regenerates feed.xml from blog.html.
 Run this from the blog root directory before committing a new post:
     python3 generate-feed.py
 """
@@ -49,14 +49,3 @@ with open("feed.xml", "w", encoding="utf-8") as f:
     f.write(build_feed(posts, "Sreekar Scribbles", "Personal blog by Sreekar", f"{BASE_URL}/"))
 
 print(f"feed.xml updated with {len(posts)} posts.")
-
-# --- Notes feed ---
-with open("notes.html", encoding="utf-8") as f:
-    notes_content = f.read()
-
-notes = re.findall(r'<li><a href="([^"]+)">([^<]+)</a></li>', notes_content)
-
-with open("notes-feed.xml", "w", encoding="utf-8") as f:
-    f.write(build_feed(notes, "Sreekar Scribbles — Notes", "Quick notes from everyday life by Sreekar", f"{BASE_URL}/notes.html"))
-
-print(f"notes-feed.xml updated with {len(notes)} notes.")
