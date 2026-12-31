@@ -38,6 +38,8 @@ Personal blog at [sreekarscribbles.com](https://sreekarscribbles.com).
 | People | Posts about people, curated from the blog |
 | Pictures | Photos (not linked from the nav yet) |
 
+Every post lives in `blog/`. The People page is a second view of some of those posts, not a separate section.
+
 ## Navigation
 
 On mobile, the inline nav is replaced by a hamburger button (top-right) that slides in a sidebar. Handled by `nav.js`, cache-busted with `?v=N` (current: v3). All HTML files must include it before `</body>`.
@@ -45,7 +47,7 @@ On mobile, the inline nav is replaced by a hamburger button (top-right) that sli
 ## Publishing a Post
 
 1. Create a new HTML file in `blog/` using the template in `AGENTS.md`
-2. Add it to the top of the list in `blog.html`
+2. Add it to the top of the list in `blog.html`. If the post is about a person, add it to the top of the list in `people.html` too.
 3. Commit and push to `main`
 4. GitHub Action auto-regenerates `feed.xml`
 5. `sudo git pull` on the Pi by hand — the site is not live until then

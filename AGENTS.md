@@ -19,7 +19,7 @@ Mac (edit) → GitHub (middleman) → Raspberry Pi (serves site)
 - Site is self-hosted on Raspberry Pi via Nginx + Cloudflare Tunnel
 - Domain: sreekarscribbles.com
 - GitHub Actions auto-regenerates `feed.xml` on every push and commits it back (see `.github/workflows/generate-feed.yml`). It does not touch the Pi.
-- Because the Action pushes a commit after every push, run `git pull --rebase` before the next push.
+- Because the Action pushes a commit after every push, run `git pull --rebase` before the next push. Commit your changes first, then pull: pulling with uncommitted changes can leave conflict markers in `feed.xml`.
 
 ## File Organization
 
@@ -51,7 +51,8 @@ Mac (edit) → GitHub (middleman) → Raspberry Pi (serves site)
 
 ### HTML
 
-- Use HTML5 doctype: `<!DOCTYPE html>`
+- Use HTML5 doctype: `<!DOCTYPE html>`. It must be the very first line of the file, with no blank line before it.
+- Write `&` as `&amp;` in text and titles. `generate-feed.py` decodes entities, so the feed still shows a plain `&`.
 - Include viewport meta tag: `<meta name="viewport" content="width=device-width, initial-scale=1.0">`
 - Use semantic tags: `<main>`, `<section>`, `<header>`, `<footer>`
 - Indent with 4 spaces
@@ -294,7 +295,8 @@ Add the following inside `<head>` (inline `<style>`) and before `</body>` (audio
 
 ### Naming Conventions
 
-- **HTML files**: ASCII only, Title Case with hyphens (e.g., `What-Is-A-Problem.html`). **No special characters, em dashes, or non-ASCII characters in filenames** — Nginx cannot serve them reliably.
+- **HTML files**: ASCII only, Title Case with hyphens (e.g., `What-Is-A-Problem.html`). **No commas, special characters, em dashes, or non-ASCII characters in filenames** — Nginx cannot serve them reliably.
+- When renaming a post file, update `blog.html`, `people.html` and any other post that links to it (`git grep` the old filename).
 - **CSS classes**: lowercase, hyphenated (e.g., `.blogtitle`, `.site-footer`)
 - **Images**: lowercase, hyphenated (e.g., `myway.jpg`, `alt-space.jpg`)
 
@@ -304,6 +306,10 @@ Add the following inside `<head>` (inline `<style>`) and before `</body>` (audio
 - The CSS `p:has(> img)` selector styles the `<p>` as a photo frame with scrapbook tape corners
 - Images get: cream border, sepia filter, slight tilt, warm drop shadow
 - Do not add classes or inline styles to image `<p>` wrappers — CSS handles everything
+- Resize photos to about 1400px wide before committing, so the Pi is not serving multi-megabyte files:
+  ```bash
+  sips --resampleWidth 1400 -s formatOptions 82 images/my-photo.jpg
+  ```
 
 ### Blockquotes
 
@@ -317,7 +323,7 @@ Add the following inside `<head>` (inline `<style>`) and before `</body>` (audio
 
 ### Links
 
-- Internal links: relative paths (e.g., `blog.html`, `../index.html`)
+- Internal links: relative paths (e.g., `blog.html`, `../index.html`). A link from one post to another is just the filename (e.g., `gokarna.html`), never the full `https://sreekarscribbles.com/...` URL.
 - External links: use `target='_blank'` attribute
 - Navigation uses `&nbsp;&nbsp;` for spacing between links
 
